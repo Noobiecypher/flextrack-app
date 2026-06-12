@@ -65,29 +65,50 @@ workout-tracker/
 To spin up a local instance of the FlexTrack engine on your machine, follow these execution steps:
 
 1. Clone the Blueprint
-
-    git clone [https://github.com/YOUR_USERNAME/workout-tracker.git](https://github.com/YOUR_USERNAME/workout-tracker.git)
-
-    cd workout-tracker
-
+Bash
+git clone [https://github.com/YOUR_USERNAME/workout-tracker.git](https://github.com/YOUR_USERNAME/workout-tracker.git)
+cd workout-tracker
 2. Inject Local Dependencies
-
-    npm install
-
+Bash
+npm install
 3. Initialize Firebase Credentials
-  Create a .env.local file in the root directory and securely map your web configuration keys:  
+Create a .env.local file in the root directory and securely map your web configuration keys:  
 
-    VITE_FIREBASE_API_KEY=your_api_key_here
-    VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain_here
-    VITE_FIREBASE_PROJECT_ID=your_project_id_here
-    VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket_here
-    VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id_here VITE_FIREBASE_APP_ID=your_app_id_here
-
-4. Run local console
-
-    npm run dev
-
+Code snippet
+VITE_FIREBASE_API_KEY=your_api_key_here
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain_here
+VITE_FIREBASE_PROJECT_ID=your_project_id_here
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket_here
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id_here
+VITE_FIREBASE_APP_ID=your_app_id_here
+4. Run the Local Console
+Bash
+npm run dev
 Navigate to http://localhost:5173 in your browser to interact with the console.
+
+🛠️ Compilation & Script Hub
+The following scripts can be executed using npm run <script>:
+
+dev: Starts Vite dev server.
+
+build: Compiles the codebase into strict production-ready HTML, CSS, and JS chunks inside the /dist folder.
+
+preview: Runs a local server to preview your production build before deploying.
+
+lint: Automatically checks for code quality and TypeScript syntax standards.
+
+🔍 Troubleshooting & Visual Overrides
+1. Custom Hover Speeds or Specificity Blocks
+If a button component refuses to show custom hover states (e.g., changing background styles), ensure the Tailwind ! (important) flag is added to override standard UI presets:
+
+TypeScript
+className="hover:!bg-black hover:!text-primary"
+2. Browser Tab/Favicon Changes Aren't Showing
+If you change the favicon or title in index.html and don't see the changes immediately:
+
+Kill your server (Ctrl + C) and restart it (npm run dev).
+
+Hard-refresh your browser (Cmd + Shift + R or Ctrl + F5) to force-clear cached assets.
 
 🔒 License
 Distributed under the MIT License. See LICENSE for more information.
