@@ -1,134 +1,141 @@
-# ⚡ FLEXTRACK
+# ⚡ FlexTrack
 
-Detailed, minimalist training console engineered to eliminate guesswork from your progression. Track, plan, and deploy custom training parameters with zero friction.
-
----
-
-## 🚀 Vision & Philosophy
-Most workout trackers are bloated with social feeds, ads, and heavy animations that break your focus mid-session. **FlexTrack** strips away the noise. It focuses on absolute speed, local user isolation, zero-jitter set tracking, and an interface that feels like an engineering console rather than a social network.
-
-> **Eat. Sleep. Work. Repeat.**
+> A detailed, minimalist training console engineered to eliminate guesswork from your progression. Track, plan, and deploy custom training parameters with zero friction.
 
 ---
 
-## 🛠️ Deep Tech Stack Matrix
+## Vision & Philosophy
 
-| Layer | Technology | Selection Rationale |
+Most workout trackers are bloated with social feeds, ads, and heavy animations that break your focus mid-session. **FlexTrack** strips away the noise — focusing on absolute speed, local user isolation, zero-jitter set tracking, and an interface that feels like an engineering console rather than a social network.
+
+**Eat. Sleep. Work. Repeat.**
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Rationale |
 | :--- | :--- | :--- |
-| **Frontend Core** | React 18 (TypeScript) | Strict component compilation and type-safe user object payloads. |
-| **Build Tooling** | Vite | Near-instantaneous Hot Module Replacement (HMR) for lightning-fast development iterations. |
-| **Styling Engine** | Tailwind CSS | Utility-first architecture allowing unified micro-interactions, dark mode parameters, and instant style updates. |
-| **Component Core** | Radix UI + Shadcn UI | Headless, accessible primitives styled manually with absolute design control. |
-| **Backend State** | Firebase Auth & Core v10+ | Client-side user isolation, single-click Google OAuth handshakes, and fast profile synchronization. |
+| **Frontend Core** | React 18 (TypeScript) | Strict component compilation and type-safe user object payloads |
+| **Build Tooling** | Vite | Near-instantaneous HMR for lightning-fast development iterations |
+| **Styling Engine** | Tailwind CSS | Utility-first architecture for unified micro-interactions and dark mode |
+| **Component Core** | Radix UI + Shadcn UI | Headless, accessible primitives with absolute design control |
+| **Backend / Auth** | Firebase Auth & Core v10+ | Client-side user isolation, Google OAuth, and fast profile sync |
 
 ---
 
-## ✨ Features Breakdown
+## Features
 
-### 🔐 Multi-Channel Secure Authentication
-* **Google OAuth Pipeline:** Instant authentication with automatic profile photo and display name mapping.
-* **Email & Password Shield:** Secure creation with real-time profile name embedding using Firebase `updateProfile`.
+### 🔐 Authentication
+- **Google OAuth** — Instant sign-in with automatic profile photo and display name mapping
+- **Email & Password** — Secure account creation with real-time profile embedding via Firebase `updateProfile`
 
-### 📊 Dynamic Control Dashboard (Agenda View)
-* Localized day-name date bindings (`todayDayName`).
-* Real-time user greeting strings pulled directly from the authenticated state.
-* Dynamic PR evaluation modules.
+### 📊 Dashboard (Agenda View)
+- Localised day-name date bindings (`todayDayName`)
+- Real-time user greeting strings from authenticated state
+- Dynamic PR evaluation modules
 
-### 🎨 Polished Cinematic UI/UX
-* **High Contrast Colorways:** Deep dark mode base theme built with subtle border accents.
-* **Micro-Interactions:** Fully responsive buttons with inverted hover mechanics (`hover:!bg-black hover:!text-primary`).
-* **Optimized Focus Modes:** Subdued sidebar overlays (`backdrop-blur-[1px] bg-background/30`) that keep the main screen clear and readable.
+### 🎨 UI / UX
+- **High Contrast Dark Mode** — Deep base theme with subtle border accents
+- **Micro-Interactions** — Responsive buttons with inverted hover mechanics
+- **Focus Mode** — Subdued sidebar overlays (`backdrop-blur-[1px] bg-background/30`) that keep the main content readable
 
 ---
 
-## 📦 Directory Blueprint
+## Project Structure
 
-```text
+```
 workout-tracker/
-├── public/                 # Static global assets, logos, and custom lightning bolt favicons
+├── public/                   # Static assets, logos, and favicon
 ├── src/
 │   ├── components/
-│   │   └── ui/             # Radix + Shadcn UI primitive atom components
-│   │       └── views/      # Complex layout dashboards (e.g., AgendaView.tsx)
-│   ├── firebase/           # Core initialization configuration and credential exports
-│   ├── hooks/              # Decoupled React state hooks
-│   ├── pages/              # Main route views (e.g., Login.tsx)
-│   ├── App.tsx             # Main Layout Core, sidebar toggle engine, and routing wrapper
-│   ├── index.css           # Global Tailwind directives and CSS theme token mappings
-│   └── main.tsx            # DOM mounting root entry node
-├── index.html              # Core HTML structure, metadata titles, and global favicon link
-├── package.json            # Scripts, ecosystem dependencies, and version lockmarks
-└── tsconfig.json           # Strict TypeScript compiler definitions
+│   │   └── ui/               # Radix + Shadcn UI primitive components
+│   │       └── views/        # Complex layout dashboards (e.g. AgendaView.tsx)
+│   ├── firebase/             # Firebase initialisation and credential exports
+│   ├── hooks/                # Decoupled React state hooks
+│   ├── pages/                # Main route views (e.g. Login.tsx)
+│   ├── App.tsx               # Layout core, sidebar toggle, and routing wrapper
+│   ├── index.css             # Global Tailwind directives and CSS theme tokens
+│   └── main.tsx              # DOM mounting entry point
+├── index.html                # HTML structure, metadata, and favicon link
+├── package.json              # Scripts, dependencies, and version locks
+└── tsconfig.json             # TypeScript compiler configuration
+```
 
+---
 
-⚙️ Local Development Setup
-To spin up a local instance of the FlexTrack engine on your machine, follow these execution steps:
+## Local Setup
 
-1. Clone the Blueprint
+### 1. Clone the repo
 
-Bash
-git clone [https://github.com/YOUR_USERNAME/workout-tracker.git](https://github.com/YOUR_USERNAME/workout-tracker.git)
+```bash
+git clone https://github.com/YOUR_USERNAME/workout-tracker.git
 cd workout-tracker
+```
 
+### 2. Install dependencies
 
-2. Inject Local Dependencies
-
-Bash
+```bash
 npm install
+```
 
+### 3. Configure Firebase credentials
 
-3. Initialize Firebase Credentials
+Create a `.env.local` file in the project root and add your Firebase config:
 
-Create a .env.local file in the root directory and securely map your web configuration keys:  
-
-Code snippet
+```env
 VITE_FIREBASE_API_KEY=your_api_key_here
 VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain_here
 VITE_FIREBASE_PROJECT_ID=your_project_id_here
 VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket_here
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id_here
 VITE_FIREBASE_APP_ID=your_app_id_here
+```
 
+### 4. Start the dev server
 
-4. Run the Local Console
-
-Bash
+```bash
 npm run dev
+```
 
-Navigate to http://localhost:5173 in your browser to interact with the console.
+Navigate to [http://localhost:5173](http://localhost:5173) to use the app.
 
-🛠️ Compilation & Script Hub
+---
 
-The following scripts can be executed using npm run <script>:
+## Available Scripts
 
-dev: Starts Vite dev server.
+| Script | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Compile to production-ready HTML, CSS, and JS in `/dist` |
+| `npm run preview` | Preview the production build locally before deploying |
+| `npm run lint` | Check code quality and TypeScript syntax |
 
-build: Compiles the codebase into strict production-ready HTML, CSS, and JS chunks inside the /dist folder.
+---
 
-preview: Runs a local server to preview your production build before deploying.
+## Troubleshooting
 
-lint: Automatically checks for code quality and TypeScript syntax standards.
+### Hover styles not applying
 
-🔍 Troubleshooting & Visual Overrides
+If a button component ignores custom hover states, use Tailwind's `!` (important) flag to override default UI presets:
 
-1. Custom Hover Speeds or Specificity Blocks
-
-If a button component refuses to show custom hover states (e.g., changing background styles), ensure the Tailwind ! (important) flag is added to override standard UI presets:
-
-TypeScript
+```tsx
 className="hover:!bg-black hover:!text-primary"
+```
 
+### Favicon / tab title not updating
 
-2. Browser Tab/Favicon Changes Aren't Showing
+If changes to `index.html` aren't reflected in the browser:
 
-If you change the favicon or title in index.html and don't see the changes immediately:
+1. Stop the server (`Ctrl + C`) and restart it (`npm run dev`)
+2. Hard-refresh the browser (`Cmd + Shift + R` or `Ctrl + F5`) to clear cached assets
 
-Kill your server (Ctrl + C) and restart it (npm run dev).
+---
 
-Hard-refresh your browser (Cmd + Shift + R or Ctrl + F5) to force-clear cached assets.
+## License
 
+Distributed under the [MIT License](LICENSE).
 
-🔒 License
-Distributed under the MIT License. See LICENSE for more information.
+---
 
-Work Hard. Stay Hungry. Don't Guess Your Progression.
+*Work Hard. Stay Hungry. Don't Guess Your Progression.*
